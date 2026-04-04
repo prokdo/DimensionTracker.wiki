@@ -19,6 +19,13 @@ afk:
   enabled: true
   timeout: 300 # seconds, must be a positive number
 
+messages:
+  advancement: true
+  death: true
+  join: true
+  kick: true
+  quit: true
+
 colors:
   overworld: "#00FF00" # or GREEN / green
   nether: "#FF0000" # or RED / red
@@ -49,6 +56,18 @@ colors:
 | --------- | ------- | ------- | ------------------------------------------------------------------------------ |
 | `enabled` | boolean | `true`  | Enable or disable AFK detection                                                |
 | `timeout` | integer | `300`   | Seconds of inactivity before a player is marked AFK. Must be a positive number |
+
+### `messages`
+
+| Key           | Type    | Default | Description                                             |
+| ------------- | ------- | ------- | ------------------------------------------------------- |
+| `advancement` | boolean | `true`  | Enable or disable name coloring in advancement messages |
+| `death`       | boolean | `true`  | Enable or disable name coloring in death messages       |
+| `join`        | boolean | `true`  | Enable or disable name coloring in join messages        |
+| `kick`        | boolean | `true`  | Enable or disable name coloring in kick messages        |
+| `quit`        | boolean | `true`  | Enable or disable name coloring in quit messages        |
+
+> **Note:** These settings only color the player name inside the message. The message text itself remains unchanged and respects the client's language setting
 
 ### `colors`
 
