@@ -14,6 +14,7 @@
 | AFK not triggering automatically        | Check that `afk.timeout` is a positive number                                                                                          |
 | Names aren't colored in system messages | Ensure the corresponding option is enabled in the `messages` section of config                                                         |
 | `/dt afk` command not available         | Ensure the player has the `dimensiontracker.afk` permission                                                                            |
+| PlaceholderAPI placeholders not working | Ensure PlaceholderAPI is installed and the expansion was registered — check server startup logs for any errors from DimensionTracker   |
 
 ## Still having issues?
 

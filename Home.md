@@ -10,6 +10,7 @@ DimensionTracker is a plugin for Minecraft Paper-based servers that colors playe
 
 - [Configuration](Configuration) — full breakdown of `config.yml`
 - [Commands & Permissions](Commands-And-Permissions) — all available commands and permission nodes
+- [Integrations](Integrations) — supported third-party plugin integrations
 - [Troubleshooting](Troubleshooting) — common problems and solutions
 
 ## Quick Links
