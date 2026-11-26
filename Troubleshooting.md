@@ -6,8 +6,8 @@
 
 | Problem                                 | Solution                                                                                                                               |
 | --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Plugin doesn't load                     | Check server console for errors on startup                                                                                             |
-| Names aren't colored in chat or in TAB  | Ensure you're using Paper 1.21+ and no other plugin / datapack overrides display info and corresponding features are enabled in config |
+| Plugin doesn't load                     | Check the [Paper and Java requirements](Home) and review the server console for startup errors |
+| Names aren't colored in chat or in TAB  | Check `chat.enabled` or `tab.enabled` in the [configuration](Configuration). Another plugin may override the TAB name or ignore the display name when formatting chat |
 | Config changes don't apply              | Run `/dt reload` or restart the server                                                                                                 |
 | Custom world color not working          | Make sure the key matches the world's folder name exactly, including case                                                              |
 | AFK color not updating                  | Ensure `afk.enabled` is set to `true` in config                                                                                        |

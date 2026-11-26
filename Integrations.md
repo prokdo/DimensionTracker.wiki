@@ -13,12 +13,13 @@ All integrations are optional. DimensionTracker detects supported plugins at sta
 | Placeholder                    | Values                             | Description                                         |
 | ------------------------------ | ---------------------------------- | --------------------------------------------------- |
 | `%dimensiontracker_afk%`       | `afk` / `active`                   | AFK status of the player                            |
-| `%dimensiontracker_dimension%` | `overworld` / `nether` / `the_end` | Dimension the player is currently in                |
+| `%dimensiontracker_dimension%` | `overworld` / `nether` / `the_end` / `custom` | Environment of the player's current world |
 | `%dimensiontracker_world%`     | world folder name                  | Name of the world the player is currently in        |
 | `%dimensiontracker_color%`     | `#RRGGBB`                          | Current display color of the player as a hex string |
 
 ### Notes
 
 - `%dimensiontracker_color%` returns the color currently assigned to the player — AFK color takes priority over dimension color, same as in chat and TAB
-- `%dimensiontracker_dimension%` uses the internal environment name. Custom worlds not matching a built-in dimension will return their environment identifier (e.g. `normal` for Overworld-type custom worlds)
+- `%dimensiontracker_dimension%` reports the environment, so custom worlds with an Overworld environment also return `overworld`. The custom environment returns `custom`
+- **Upgrading to 1.4.1:** `%dimensiontracker_dimension%` now returns `overworld` instead of `normal` for Overworld environments. Update any conditions or mappings in other plugins that expect `normal`
 - Placeholders return an empty string for offline or null players

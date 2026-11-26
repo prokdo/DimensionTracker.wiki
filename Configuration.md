@@ -4,7 +4,7 @@
 
 The config file is located at `plugins/DimensionTracker/config.yml` and is created automatically on first launch
 
-To apply changes without restarting the server, use `/dt reload`
+To apply changes without restarting the server, use `/dt reload`. On success, it clears AFK statuses and starts counting inactivity from that point for online players if AFK detection is enabled. If the file cannot be read or contains invalid YAML, the current settings and AFK statuses stay in effect.
 
 ## Full default config
 
@@ -33,7 +33,7 @@ colors:
   afk: "#808080" # or GRAY / gray
   default: "#FFFFFF" # or WHITE / white
   # Custom world example:
-  # custom_world_name: "#RRGGBB" or standard color name
+  # custom_world_name: "#FFFF00"
 ```
 
 ## Sections
@@ -43,6 +43,8 @@ colors:
 | Key       | Type    | Default | Description                          |
 | --------- | ------- | ------- | ------------------------------------ |
 | `enabled` | boolean | `true`  | Enable or disable chat name coloring |
+
+Chat plugins that ignore the display name supplied to their renderer or replace the renderer afterward can bypass DimensionTracker's chat color.
 
 ### `tab`
 
@@ -65,7 +67,7 @@ colors:
 | `death`       | boolean | `true`  | Enable or disable name coloring in death messages       |
 | `join`        | boolean | `true`  | Enable or disable name coloring in join messages        |
 | `kick`        | boolean | `true`  | Enable or disable name coloring in kick messages        |
-| `quit`        | boolean | `true`  | Enable or disable name coloring in quit messages        |
+| `quit`        | boolean | `true`  | Enable or disable name coloring when a player disconnects without being kicked |
 
 > **Note:** These settings only color the player name inside the message. The message text itself remains unchanged and respects the client's language setting
 
@@ -77,7 +79,7 @@ colors:
 | `nether`       | string | `"#FF0000"` | Color for players in the Nether                                                    |
 | `end`          | string | `"#FF55FF"` | Color for players in The End                                                       |
 | `afk`          | string | `"#808080"` | Color for AFK players (overrides dimension color)                                  |
-| `default`      | string | `"#FFFFFF"` | Fallback color for any world not explicitly listed                                 |
+| `default`      | string | `"#FFFFFF"` | Fallback when neither a world-specific color nor a standard dimension color applies |
 | `<world_name>` | string | —           | Color for a specific world by its folder name. Takes priority over dimension color |
 
 ## Color format
@@ -99,6 +101,6 @@ colors:
   another_world: green
 ```
 
-Custom world names take priority over dimension-based colors. Any world not listed falls back to `default`
+The color priority is AFK, exact world name, dimension, then `default`. A custom world with an Overworld, Nether, or End environment still uses that dimension's color unless it has its own override.
 
 > **Note:** The key must match the world's folder name exactly, including case

@@ -6,6 +6,8 @@
 
 DimensionTracker — плагин для Paper-серверов Minecraft, который окрашивает имена игроков в чате и TAB-списке в зависимости от текущего измерения, со встроенным определением AFK.
 
+Один JAR плагина рассчитан на Paper 1.21.x (Java 21) и Paper 26.x начиная с 26.1 (Java 25). Требования и инструкция по сборке — в [README](https://github.com/prokdo/DimensionTracker/blob/main/README_RU.md#требования).
+
 ## Страницы
 
 - [Конфигурация](Configuration-RU) — подробное описание `config.yml`
